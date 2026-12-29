@@ -142,7 +142,7 @@ struct PhdrIter<'a> {
 }
 
 impl<'a> Iterator for PhdrIter<'a> {
-    type Item = &'a libc::Elf64_Phdr;
+    type Item = &'a ElfPhdr;
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.i >= self.info.dlpi_phnum {
@@ -247,7 +247,7 @@ pub fn build_id() -> Option<&'static [u8]> {
         };
 
         // check if this phdr (map_start) is the one that contains our fn (data.dli_fbase)
-        if map_start != data.dli_fbase as u64 {
+        if map_start as usize != data.dli_fbase as usize {
             debug!(
                 "map_start ({:?}) != data.dli_fbase ({:?}), skipping",
                 map_start, data.dli_fbase
