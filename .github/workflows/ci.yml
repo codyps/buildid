@@ -58,6 +58,23 @@ jobs:
       - run: cargo fmt --all -- --check
       - run: cargo clippy --all --all-targets -- -D warnings
 
+  check-32-bit:
+    name: Check 32-bit targets
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [i686-unknown-linux-gnu, armv7-unknown-linux-gnueabihf]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: beta
+          target: ${{ matrix.target }}
+
+      - name: Check 32-bit build
+        run: cargo check --target ${{ matrix.target }} --all-targets
+
   wasm:
     runs-on: ubuntu-latest
 

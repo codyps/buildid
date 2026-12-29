@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix ELF program header handling on 32-bit Unix targets.
+
 ## [1.1.0](https://github.com/codyps/buildid/compare/buildid-v1.0.5...buildid-v1.1.0) - 2026-10-28
 
 ### Added
